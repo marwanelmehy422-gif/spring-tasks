@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans.xsd
+    http://www.springframework.org/schema/context
+    http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <context:property-placeholder location="classpath:application.properties"/>
+    <context:component-scan base-package="com.example.task1"/>
+
+
+    <bean id="Draw2dBean" class="com.example.task1.Draw2d"/>
+    <bean id="Draw3dBean" class="com.example.task1.Draw3d"/>
+
+    <bean id="CircleBean" class="com.example.task1.Circle" scope="singleton">
+        <constructor-arg ref="Draw2dBean"/>
+        <constructor-arg ref="Draw3dBean"/>
+        <constructor-arg value="${circle.radius}"/>
+    </bean>
+
+    <bean id="SquareBean" class="com.example.task1.Square" scope="prototype">
+        <property name="Draw2d" ref="Draw2dBean"/>
+        <property name="Draw3d" ref="Draw3dBean"/>
+        <property name="Side" value="${square.side}"/>
+    </bean>
+
+
+    <bean id="dbBean" class="com.example.task1.DatabaseOperations" init-method="connectToDatabase"
+          destroy-method="disconnectFromDatabase"/>
+    <!--    <bean id="destroyMethod" class="com.example.task1.DatabaseOperations" destroy-method="disconnectFromDatabase"/>-->
+
+</beans>
+
+
+
+
+

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans.xsd
+    http://www.springframework.org/schema/context
+    http://www.springframework.org/schema/context/spring-context.xsd">
+    <bean id="Draw2dBean" class="com.example.task1.Draw2d"/>
+    <bean id="Draw3dBean" class="com.example.task1.Draw3d"/>
+
+    <bean id="CircleBean" class="com.example.task1.Circle">
+        <constructor-arg ref="Draw2dBean"/>
+        <constructor-arg ref="Draw3dBean"/>
+    </bean>
+
+    <bean id="SquareBean" class="com.example.task1.Square">
+        <property name="Draw2d" ref="Draw2dBean"/>
+        <property name="Draw3d" ref="Draw3dBean"/>
+    </bean>
+
+</beans>
+
+
+
+
+

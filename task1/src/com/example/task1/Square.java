@@ -5,7 +5,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
 
-@Component("SquareBean")
+@Component
 @Scope("prototype")
 public class Square implements Shape {
 
@@ -23,7 +23,7 @@ public class Square implements Shape {
         this.draw3d = draw3d;
     }
 
-    @Autowired
+
     @Value("${square.side}")
     public void setSide(double side) {
         this.side = side;

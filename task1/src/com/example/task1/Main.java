@@ -9,10 +9,10 @@ public class Main {
 
         ApplicationContext container = new ClassPathXmlApplicationContext("applicationContext.xml");
 
-        Shape circle = (Shape) container.getBean("CircleBean");
-        Shape circle1 = (Shape) container.getBean("CircleBean");
-        Shape square = (Shape) container.getBean("SquareBean");
-        Shape square2 = (Shape) container.getBean("SquareBean");
+        Shape circle = (Shape) container.getBean("circle");
+        Shape circle1 = (Shape) container.getBean("circle");
+        Shape square = (Shape) container.getBean("square");
+        Shape square2 = (Shape) container.getBean("square");
 
         circle.draw();
         square.draw();
@@ -22,7 +22,7 @@ public class Main {
         System.out.println(square);
         System.out.println(square2);
 
-        DatabaseOperations db = (DatabaseOperations) container.getBean("dbBean");
+        DatabaseOperations db = (DatabaseOperations) container.getBean("databaseOperations");
 
         ((ClassPathXmlApplicationContext) container).close();
 
@@ -33,10 +33,10 @@ public class Main {
 
         AnnotationConfigApplicationContext container2 = new AnnotationConfigApplicationContext(AppConfig.class);
 
-        Shape circle3 = (Shape) container2.getBean("CircleBean");
-        Shape circle4 = (Shape) container2.getBean("CircleBean");
-        Shape square3 = (Shape) container2.getBean("SquareBean");
-        Shape square4 = (Shape) container2.getBean("SquareBean");
+        Shape circle3 = (Shape) container2.getBean("circle");
+        Shape circle4 = (Shape) container2.getBean("circle");
+        Shape square3 = (Shape) container2.getBean("square");
+        Shape square4 = (Shape) container2.getBean("square");
 
         circle3.draw();
         square3.draw();
@@ -46,7 +46,7 @@ public class Main {
         System.out.println(square3);
         System.out.println(square4);
 
-        DatabaseOperations db1 = (DatabaseOperations) container2.getBean("dbBean");
+        DatabaseOperations db1 = (DatabaseOperations) container2.getBean("databaseOperations");
 
         container2.close();
 
